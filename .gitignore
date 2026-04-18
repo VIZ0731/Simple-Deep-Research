@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.vssscc
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables (contains sensitive key)
+.env
+
+# IDE settings (optional)
+.vscode/
+*.code-workspace
