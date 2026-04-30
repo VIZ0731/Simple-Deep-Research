@@ -8,8 +8,8 @@ async def reflect_and_improve(
     domain: str,
     max_iterations: int = 3,
     threshold: float = 8.0,
-    producer_model: str = "qwen/qwen2.5-7b-instruct:free",
-    critic_model: str = "z-ai/glm-4.5-air:free"
+    producer_model: str = None,  # will use llm_client default
+    critic_model: str = None
 ) -> dict:
     current_brief = initial_brief
     history = []

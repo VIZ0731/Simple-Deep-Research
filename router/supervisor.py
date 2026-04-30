@@ -3,7 +3,7 @@ from router.prompts import ROUTER_SYSTEM_PROMPT, GUARDRAIL_KEYWORDS
 from llm_client import call_llm
 
 async def classify_question(question: str) -> dict:
-    # 1. Keyword-based guardrail (first line of defense)
+    # 1. Keyword-based guardrail
     lower_q = question.lower()
     for kw in GUARDRAIL_KEYWORDS:
         if kw in lower_q:
@@ -13,14 +13,10 @@ async def classify_question(question: str) -> dict:
                 "reasoning": "Potential prompt injection keyword detected."
             }
 
-    # 2. LLM classification
+    # 2. LLM classification (uses default model, json_mode=True)
     prompt = ROUTER_SYSTEM_PROMPT + question
     try:
-        response = await call_llm(
-            prompt,
-            model="qwen/qwen2.5-7b-instruct:free",
-            json_mode=True
-        )
+        response = await call_llm(prompt, json_mode=True)
         result = json.loads(response)
         return {
             "category": result.get("category", "fallback"),
